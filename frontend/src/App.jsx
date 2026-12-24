@@ -5,7 +5,7 @@ import L from'leaflet';
 import Map3D from './Map3D';
 import{ShieldCheck,MapPin,Navigation,AlertTriangle,CloudSun,Clock3,Route,Camera,Activity,Menu,X,LocateFixed,Volume2,Upload,CheckCircle2,ClipboardList,Gauge,Info,RefreshCw,Phone,HeartPulse,Trash2,MapPinned}from'lucide-react';
 import './style.css';
-const API='/api';
+const API=(import.meta.env.VITE_API_BASE_URL||'/api').replace(/\/$/,'');
 const markerIcon=new L.Icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconRetinaUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',shadowUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',iconSize:[25,41],iconAnchor:[12,41]});
 const gpsIcon=L.divIcon({className:'gps-marker',html:'<span></span>',iconSize:[22,22],iconAnchor:[11,11]});
 const reportPriority=r=>{const t=`${r.category||''} ${r.description||''}`.toLowerCase();let score=0;if(/open manhole|collapsed|bridge damage|washed.?out|road collapse|major crack|deep pothole|large pothole/i.test(t))score+=5;else if(/pothole|crack|rut|damaged|broken|waterlogging/i.test(t))score+=3;if(/school|hospital|sharp curve|blind curve|junction|bridge/i.test(t))score+=2;const age=(Date.now()-new Date(r.createdAt).getTime())/86400000;if(r.status==='Pending review'&&age>=7)score+=2;else if(r.status==='Pending review'&&age>=2)score+=1;return r.status!=='Pending review'?0:score;};
