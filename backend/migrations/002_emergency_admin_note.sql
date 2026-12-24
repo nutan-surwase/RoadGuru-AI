@@ -1,0 +1,1 @@
+ALTER TABLE emergency_sos_events ADD COLUMN IF NOT EXISTS admin_note TEXT NOT NULL DEFAULT '';
