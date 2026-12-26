@@ -314,3 +314,5 @@ The 3D community-hazard map now supports toggling verified hazards, pending/unve
 The consolidated provider/environment setup checklist is in `docs/API_CONFIGURATION_BATCH_47.md`. The final manual QA, run commands, privacy/safety constraints and release gates are in `docs/FINAL_HANDOFF_BATCH_47.md`.
 
 **Release status:** integration candidate only; not approved for production until clean install, frontend build, browser/API tests, database/security review and deployment smoke tests pass.
+
+## LIVE LINK : https://roadguru-ai-1.onrender.com
